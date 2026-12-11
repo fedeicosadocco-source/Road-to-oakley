@@ -1,0 +1,25 @@
+ROAD TO OAKLEY — APP INSTALLABILE
+
+Questa cartella contiene una PWA (Progressive Web App), cioè il tuo salvadanaio installabile sulla schermata Home.
+
+IMPORTANTE
+Per installare una PWA e usare la modalità offline, il sito deve essere aperto da un indirizzo HTTPS (non direttamente come file HTML). Puoi pubblicarlo gratuitamente con GitHub Pages.
+
+PASSAGGI CON GITHUB PAGES
+1. Estrai questo ZIP.
+2. Crea gratuitamente un account su https://github.com/ se non ne hai già uno.
+3. Crea un nuovo repository pubblico, ad esempio "salvadanaio-oakley".
+4. Carica TUTTI i file e la cartella "icons" nella cartella principale del repository.
+5. Vai in Settings → Pages.
+6. In "Build and deployment", scegli "Deploy from a branch", seleziona "main" e "/ (root)", poi salva.
+7. Attendi la pubblicazione e apri l'indirizzo HTTPS mostrato da GitHub Pages.
+
+INSTALLAZIONE
+- iPhone/iPad: apri il sito con Safari → Condividi → Aggiungi alla schermata Home.
+- Android: apri il sito con Chrome → menu ⋮ → Installa app / Aggiungi a schermata Home.
+- Computer: usa l'icona Installa nella barra degli indirizzi del browser, se disponibile.
+
+SALVATAGGIO
+I depositi sono salvati nel browser sul dispositivo. Non vengono sincronizzati automaticamente tra dispositivi o browser. Usa "Esporta backup" nell'app per conservare una copia dei dati e "Importa backup" per ripristinarla.
+
+Il saldo iniziale preimpostato è 250 €. Puoi correggerlo nell'app se necessario.

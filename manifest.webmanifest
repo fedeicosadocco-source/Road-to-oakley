@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Road to Oakley — Il mio salvadanaio",
+  "short_name": "Salvadanaio",
+  "description": "Il tuo salvadanaio digitale per arrivare agli Oakley Meta Vanguard.",
+  "lang": "it-IT",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6f1",
+  "theme_color": "#17251f",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

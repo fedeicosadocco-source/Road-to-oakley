@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17251f">
+<meta name="description" content="Il tuo salvadanaio digitale: risparmi giornalieri, calendario e obiettivo Oakley.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Road to Oakley — Il mio salvadanaio</title>
+<style>
+:root{--bg:#f4f6f1;--card:#fff;--ink:#1d2b24;--muted:#758078;--green:#287653;--green2:#dceee3;--line:#e6ebe5;--gold:#d8a84e;--shadow:0 12px 35px #20352a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#17251f;color:white;padding:28px 18px 34px}.wrap{max-width:980px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#b9d1c2;font-weight:800}.tag{border:1px solid #ffffff35;border-radius:99px;padding:7px 11px;font-size:12px;color:#dbe9df}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.05;margin:26px 0 8px;letter-spacing:-.04em}.sub{color:#c3d0c8;margin:0;font-size:14px}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;margin-top:24px}.hero-card{background:#26382f;border:1px solid #ffffff14;border-radius:20px;padding:20px}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#b9cbbf;font-weight:800}.balance{font-size:clamp(36px,7vw,54px);font-weight:850;letter-spacing:-.05em;margin:8px 0}.goal-line{display:flex;justify-content:space-between;gap:10px;color:#d0ddd4;font-size:13px}.track{height:11px;background:#ffffff25;border-radius:99px;overflow:hidden;margin:12px 0 8px}.fill{height:100%;width:0;background:#9bd2ae;border-radius:99px;transition:width .25s}.goal-side{display:flex;flex-direction:column;justify-content:center}.goal-side strong{font-size:30px;margin:6px 0}.goal-side small{color:#c3d0c8;line-height:1.5}
+main{max-width:980px;margin:-1px auto 50px;padding:0 18px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.card h2{font-size:17px;margin:0 0 16px;letter-spacing:-.02em}.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}.field label{font-size:12px;color:var(--muted);font-weight:750}.field input,.field select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:#fbfcfa;color:var(--ink);font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #28765318}
+button{border:0;border-radius:11px;padding:12px 15px;background:var(--green);color:white;font-weight:800;font:inherit;cursor:pointer}button:hover{filter:brightness(.96)}button:disabled{opacity:.5;cursor:not-allowed}.full{width:100%;margin-top:5px}.secondary{background:#edf3ee;color:var(--green)}.danger{background:#fff0ee;color:#a33b2f}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:10px 0 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.stat{background:#f7f9f6;border:1px solid var(--line);border-radius:13px;padding:13px}.stat span{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:18px;margin-top:5px}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.calendar-head strong{font-size:15px}.arrows{display:flex;gap:6px}.arrows button{padding:7px 11px}.week,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.week div{text-align:center;color:var(--muted);font-size:10px;font-weight:800;padding:6px 0}.day{min-height:48px;border:1px solid var(--line);border-radius:9px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;cursor:pointer;padding:3px}.day.muted{opacity:.3}.day.today{border:2px solid var(--green)}.day.has{background:var(--green2);border-color:#b9ddc6}.day.selected{box-shadow:0 0 0 2px var(--gold) inset}.day small{font-size:9px;color:var(--green);font-weight:800}.calendar-detail{margin-top:12px;background:#f7f9f6;border-radius:12px;padding:12px;font-size:13px}.calendar-detail strong{display:block;margin-bottom:4px}
+.entries{display:flex;flex-direction:column;gap:9px}.entry{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.entry small{display:block;color:var(--muted);margin-top:3px}.amount{font-weight:850;color:var(--green);white-space:nowrap}.empty{color:var(--muted);font-size:13px;text-align:center;padding:22px 8px}.tools{display:flex;gap:8px;flex-wrap:wrap}.tools button{font-size:12px;padding:10px 12px}.footer{text-align:center;color:var(--muted);font-size:11px;margin:20px 0}.notice{font-size:12px;color:#6b756d;background:#f5f8f4;border-radius:10px;padding:11px;line-height:1.5;margin-top:13px}
+@media(max-width:700px){.hero-grid,.layout{grid-template-columns:1fr}.goal-side{min-height:115px}.stats{grid-template-columns:1fr 1fr 1fr}.card{padding:16px}.day{min-height:43px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div class="brand">Road to Oakley</div><div class="tag">🎂 8 marzo 2027</div></div>
+ <h1>Un piccolo risparmio,<br>un grande regalo.</h1><p class="sub">Il tuo salvadanaio digitale per arrivare agli Oakley Meta Vanguard.</p>
+ <div class="hero-grid">
+  <section class="hero-card"><div class="eyebrow">Risparmi totali</div><div class="balance" id="balance">€ 250,00</div>
+   <div class="goal-line"><span id="percent">0% dell'obiettivo</span><span id="goalLabel">Obiettivo € 700</span></div>
+   <div class="track"><div class="fill" id="progress"></div></div>
+   <div class="goal-line"><span id="remaining">Ti mancano € 450,00</span><span id="savedLabel">Partenza: € 250</span></div>
+  </section>
+  <section class="hero-card goal-side"><div class="eyebrow">Il tuo traguardo</div><strong id="birthdayCountdown">🎁 Ci siamo!</strong><small>Ogni deposito ti avvicina al tuo regalo di compleanno. Anche pochi euro alla volta contano.</small></section>
+ </div>
+</div></header>
+<main>
+ <div class="stats">
+  <div class="stat"><span>Depositi registrati</span><strong id="depositCount">0</strong></div>
+  <div class="stat"><span>Risparmi aggiunti</span><strong id="addedTotal">€ 0,00</strong></div>
+  <div class="stat"><span>Giorni con risparmio</span><strong id="savingDays">0</strong></div>
+ </div>
+ <div class="layout">
+  <section class="card">
+   <h2>＋ Aggiungi un risparmio</h2>
+   <form id="depositForm">
+    <div class="field"><label for="amount">Quanto hai messo da parte?</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="Es. 5,00" required></div>
+    <div class="field"><label for="depositDate">In quale giorno?</label><input id="depositDate" type="date" required></div>
+    <button class="full" type="submit">Aggiungi al salvadanaio</button>
+   </form>
+   <div class="field"><label for="goal">Obiettivo di risparmio</label><select id="goal"><option value="600">€ 600</option><option value="700" selected>€ 700</option><option value="800">€ 800</option></select></div>
+   <p class="hint">Il saldo iniziale è impostato a 250 €. Puoi cambiare l'obiettivo quando vuoi.</p>
+  </section>
+  <section class="card">
+   <h2>📅 Il tuo calendario</h2>
+   <div class="calendar-head"><strong id="monthTitle"></strong><div class="arrows"><button class="secondary" id="prev" type="button" aria-label="Mese precedente">‹</button><button class="secondary" id="next" type="button" aria-label="Mese successivo">›</button></div></div>
+   <div class="week"><div>LUN</div><div>MAR</div><div>MER</div><div>GIO</div><div>VEN</div><div>SAB</div><div>DOM</div></div>
+   <div class="days" id="days"></div>
+   <div class="calendar-detail" id="dayDetail"><strong>Seleziona un giorno</strong>Vedrai qui i risparmi registrati in quella data.</div>
+  </section>
+  <section class="card">
+   <h2>🪙 Ultimi risparmi</h2><div class="entries" id="entries"></div>
+  </section>
+  <section class="card">
+   <h2>🔐 I tuoi dati</h2>
+   <p class="hint" style="margin-top:-6px;margin-bottom:14px">I dati vengono salvati in questo browser sul dispositivo che stai usando. Usa il backup per non perderli se cambi dispositivo o cancelli i dati del browser.</p>
+   <div class="tools"><button class="secondary" id="export" type="button">Esporta backup</button><button class="secondary" id="importBtn" type="button">Importa backup</button><input id="importFile" type="file" accept="application/json" hidden></div>
+   <div class="notice">Suggerimento: esporta un backup ogni tanto. Se apri il sito su un altro telefono o computer, importa lì il file per ritrovare i tuoi risparmi.</div>
+   <div class="field" style="margin-top:16px"><label for="starting">Saldo iniziale (modificalo se necessario)</label><input id="starting" type="number" min="0" step="0.01" value="250"></div>
+   <button class="secondary full" id="saveStarting" type="button">Aggiorna saldo iniziale</button>
+  </section>
+ </div>
+ <div class="footer">Creato per il tuo prossimo traguardo 🚴 · I dati restano sul tuo dispositivo</div>
+</main>
+<script>
+const KEY='roadToOakleySavings_v1';
+const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const money=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(n);
+const defaultData={starting:250,goal:700,deposits:[]};
+let data;
+try{data={...defaultData,...JSON.parse(localStorage.getItem(KEY)||'{}')};if(!Array.isArray(data.deposits))data.deposits=[]}catch{data={...defaultData}}
+let view=new Date();view.setDate(1);let selected=todayISO();
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function totalAdded(){return data.deposits.reduce((s,d)=>s+Number(d.amount),0)}
+function balance(){return Number(data.starting)+totalAdded()}
+function fmtDate(s){return new Date(s+'T12:00:00').toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})}
+function render(){
+ const b=balance(),g=Number(data.goal)||700,p=Math.min(100,b/g*100);
+ document.getElementById('balance').textContent=money(b);
+ document.getElementById('percent').textContent=p.toFixed(1).replace('.',',')+'% dell’obiettivo';
+ document.getElementById('goalLabel').textContent='Obiettivo '+money(g);
+ document.getElementById('progress').style.width=p+'%';
+ document.getElementById('remaining').textContent=b>=g?'Obiettivo raggiunto! 🎉':'Ti mancano '+money(g-b);
+ document.getElementById('savedLabel').textContent='Partenza: '+money(data.starting);
+ document.getElementById('depositCount').textContent=data.deposits.length;
+ document.getElementById('addedTotal').textContent=money(totalAdded());
+ document.getElementById('savingDays').textContent=new Set(data.deposits.map(x=>x.date)).size;
+ document.getElementById('goal').value=String(data.goal);
+ document.getElementById('starting').value=data.starting;
+ const birthday=new Date('2027-03-08T00:00:00');const diff=Math.ceil((birthday-new Date(new Date().toDateString()))/86400000);
+ document.getElementById('birthdayCountdown').textContent=diff>0?`⏳ ${diff} giorni`:'🎁 È il tuo compleanno!';
+ renderCalendar();renderEntries();
+}
+function renderCalendar(){
+ const y=view.getFullYear(),m=view.getMonth();
+ document.getElementById('monthTitle').textContent=new Date(y,m,1).toLocaleDateString('it-IT',{month:'long',year:'numeric'});
+ const first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate(),el=document.getElementById('days');el.innerHTML='';
+ for(let i=0;i<first;i++){const blank=document.createElement('div');el.append(blank)}
+ for(let n=1;n<=days;n++){
+  const iso=`${y}-${String(m+1).padStart(2,'0')}-${String(n).padStart(2,'0')}`;
+  const sum=data.deposits.filter(d=>d.date===iso).reduce((s,d)=>s+Number(d.amount),0);
+  const btn=document.createElement('button');btn.type='button';btn.className='day'+(iso===todayISO()?' today':'')+(sum?' has':'')+(iso===selected?' selected':'');
+  btn.innerHTML=`<span>${n}</span>${sum?`<small>+${money(sum).replace(' ',' ')}</small>`:''}`;
+  btn.addEventListener('click',()=>{selected=iso;document.getElementById('depositDate').value=iso;renderCalendar();renderDayDetail()});el.append(btn);
+ }
+ renderDayDetail();
+}
+function renderDayDetail(){
+ const ds=data.deposits.filter(d=>d.date===selected),sum=ds.reduce((s,d)=>s+Number(d.amount),0);
+ document.getElementById('dayDetail').innerHTML=`<strong>${fmtDate(selected)}</strong>${ds.length?`Hai risparmiato ${money(sum)} in questo giorno.`:'Nessun risparmio registrato in questo giorno.'}`;
+}
+function renderEntries(){
+ const el=document.getElementById('entries');el.innerHTML='';
+ const sorted=[...data.deposits].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,12);
+ if(!sorted.length){el.innerHTML='<div class="empty">Ancora nessun deposito. Il primo passo lo decidi tu! 💚</div>';return}
+ sorted.forEach(d=>{const row=document.createElement('div');row.className='entry';const left=document.createElement('div');left.textContent='Risparmio';const small=document.createElement('small');small.textContent=fmtDate(d.date);left.append(small);const right=document.createElement('div');right.className='tools';const val=document.createElement('span');val.className='amount';val.textContent='+'+money(d.amount);const del=document.createElement('button');del.className='danger';del.type='button';del.textContent='Elimina';del.addEventListener('click',()=>{if(confirm('Vuoi eliminare questo deposito?')){data.deposits=data.deposits.filter(x=>x.id!==d.id);save()}});right.append(val,del);row.append(left,right);el.append(row)})
+}
+document.getElementById('depositDate').value=todayISO();
+document.getElementById('depositForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number(document.getElementById('amount').value),date=document.getElementById('depositDate').value;if(!(amount>0)||!date)return;data.deposits.push({id:Date.now(),amount:Math.round(amount*100)/100,date});selected=date;view=new Date(date+'T12:00:00');view.setDate(1);document.getElementById('amount').value='';save()});
+document.getElementById('goal').addEventListener('change',e=>{data.goal=Number(e.target.value);save()});
+document.getElementById('prev').addEventListener('click',()=>{view.setMonth(view.getMonth()-1);renderCalendar()});
+document.getElementById('next').addEventListener('click',()=>{view.setMonth(view.getMonth()+1);renderCalendar()});
+document.getElementById('saveStarting').addEventListener('click',()=>{const n=Number(document.getElementById('starting').value);if(n>=0){data.starting=Math.round(n*100)/100;save();alert('Saldo iniziale aggiornato!')}});
+document.getElementById('export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='backup-salvadanaio-oakley.json';a.click();URL.revokeObjectURL(url)});
+document.getElementById('importBtn').addEventListener('click',()=>document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(typeof x.starting!=='number'||!Array.isArray(x.deposits))throw Error();data={...defaultData,...x};save();alert('Backup importato!')}catch{alert('File di backup non valido.')}e.target.value=''});
+render();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Service worker non registrato:", err));
+  });
+}
+</script>
+</body></html>
